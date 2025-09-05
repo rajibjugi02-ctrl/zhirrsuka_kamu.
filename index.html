@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Rajib Zahir | Portofolio Pribadi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* === START CSS === */
+        :root {
+            --bg-color: #1a1a2e; /* Darker, more elegant background */
+            --text-color: #e0e0e0;
+            --accent-color-1: #00aaff; /* Biru Elektrik */
+            --accent-color-2: #8a2be2; /* Ungu */
+            --glass-bg: rgba(255, 255, 255, 0.08); /* Lebih transparan */
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --progress-bg: rgba(255, 255, 255, 0.1);
+            --progress-fill: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+
+        /* Background Animasi - Diperbarui untuk gradasi yang lebih halus */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(
+                45deg,
+                #1a1a2e, /* Darker base */
+                #0f3460, /* Deep blue */
+                #e94560, /* Pinkish red */
+                #533483, /* Deep purple */
+                #0f3460,
+                #1a1a2e
+            );
+            background-size: 600% 600%; /* Lebih besar untuk animasi yang lebih halus */
+            animation: gradient-animation 20s ease infinite; /* Lebih lambat */
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efek Kaca (Glassmorphism) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px); /* Blur lebih tinggi */
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px 0 var(--shadow-color); /* Shadow lebih menonjol */
+            padding: 30px;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            z-index: 100; /* Z-index lebih tinggi */
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            display: flex; /* Untuk ikon dan teks */
+            align-items: center;
+            gap: 8px; /* Jarak antara ikon dan teks */
+        }
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent-color-1);
+            text-shadow: 0 0 15px var(--accent-color-1);
+            transform: translateY(-2px);
+        }
+
+        /* Pengaturan Section Umum */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 5%;
+            text-align: center;
+            opacity: 0; /* Untuk animasi scroll */
+            transform: translateY(50px); /* Untuk animasi scroll */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        section.show { /* Class untuk memicu animasi saat di-scroll */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section h2 { font-size: 3em; margin-bottom: 40px; color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.2); }
+        
+        /* Garis bawah pada Judul Section */
+        section h2 {
+            position: relative;
+            padding-bottom: 15px;
+        }
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+            border-radius: 2px;
+        }
+
+        /* Bagian Hero */
+        #home.hero-section { padding-top: 20vh; }
+        .hero-content h1 { font-size: 4.5em; color: #fff; margin-bottom: 10px; text-shadow: 0 0 20px rgba(255,255,255,0.4); }
+        .hero-content h2 { font-size: 2.5em; font-weight: 400; margin-bottom: 20px; }
+        #dynamic-subtitle { color: var(--accent-color-1); font-weight: 600; transition: opacity 0.5s ease-in-out; }
+        .hero-content p { max-width: 700px; margin: 0 auto 30px; font-size: 1.2em; }
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-color-1), var(--accent-color-2));
+            color: #fff;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 170, 255, 0.4);
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 170, 255, 0.6);
+            background: linear-gradient(45deg, var(--accent-color-2), var(--accent-color-1));
+        }
+
+        /* Bagian Tentang Saya - BARU */
+        .about-container { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .profile-pic {
+            width: 250px; height: 250px; border-radius: 50%; object-fit: cover;
+            border: 5px solid var(--accent-color-1);
+            box-shadow: 0 0 25px rgba(0, 170, 255, 0.6);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            margin-bottom: 30px;
+        }
+        .profile-pic:hover {
+            transform: scale(1.08) rotate(2deg);
+            border-color: var(--accent-color-2);
+            box-shadow: 0 0 35px rgba(138, 43, 226, 0.7);
+        }
+        
+        /* Bagian Keahlian - Diperbarui */
+        #skills { min-height: auto; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Disesuaikan untuk 4 item */
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px; /* Diperlebar untuk 4 item */
+            margin-top: 30px;
+        }
+        .skill-card {
+            padding: 40px 20px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card::before { /* Efek gradasi di belakang ikon */
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--accent-color-1) 0%, transparent 70%);
+            opacity: 0.1;
+            filter: blur(20px);
+            transition: all 0.5s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px var(--shadow-color);
+        }
+        .skill-card:hover::before {
+            transform: scale(1.5) translate(20px, 20px);
+            opacity: 0.2;
+        }
+        .skill-icon { font-size: 50px; margin-bottom: 20px; }
+        .skill-icon-img { width: 80px; height: 80px; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(0, 170, 255, 0.5)); }
+        .skill-card h3 { font-size: 1.5em; margin-bottom: 10px; color: #fff; }
+        .skill-card p { font-size: 0.95em; }
+
+        /* Bagian Portofolio - Diperbarui */
+        #portfolio { min-height: auto; padding-bottom: 80px; }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+            margin-top: 30px;
+        }
+        .portfolio-item {
+            padding: 15px;
+            text-align: left;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer; /* Menandakan bisa diklik */
+        }
+        .portfolio-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 200px; /* Tinggi gambar portofolio */
+            border-radius: 10px;
+            margin-bottom: 15px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-item h4 { font-size: 1.4em; color: #fff; margin-bottom: 5px; }
+        .portfolio-item p { font-size: 0.9em; color: rgba(255,255,255,0.7); } /* Deskripsi proyek */
+
+        /* Bagian Kontak - Diperbarui */
+        #contact { min-height: auto; padding-bottom: 80px; }
+        .contact-container { max-width: 700px; width: 100%; }
+        .contact-container form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .contact-container input, .contact-container textarea {
+            width: 100%; padding: 15px;
+            border: 1px solid var(--glass-border); border-radius: 10px;
+            background: rgba(0,0,0,0.2); color: var(--text-color);
+            font-family: 'Poppins', sans-serif; font-size: 1em;
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+        .contact-container input:focus, .contact-container textarea:focus {
+            outline: none; border-color: var(--accent-color-1); background-color: rgba(0,0,0,0.3);
+        }
+        .contact-container button { border: none; cursor: pointer; }
+        
+        .social-links {
+            display: flex; justify-content: center; gap: 20px;
+            margin: 30px 0; /* Margin atas dan bawah */
+            flex-wrap: wrap;
+        }
+        .social-button {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 25px; border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color); text-decoration: none;
+            font-weight: 500; transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .social-button i { margin-right: 10px; font-size: 1.2em; }
+        .social-button:hover { transform: translateY(-3px) scale(1.05); color: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+        .social-button.whatsapp:hover { background-color: #25D366; }
+        .social-button.instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+        .social-button.tiktok:hover { background-color: #000000; border-color: #ff0050; }
+        .social-button.github:hover { background-color: #333; }
+
+        /* Footer */
+        footer { text-align: center; padding: 20px; font-size: 0.9em; color: rgba(255,255,255,0.5); margin-top: 50px; }
+
+        /* --- Pop-up Modal (Umum) --- */
+        .modal {
+            display: none; /* Sembunyikan secara default */
+            position: fixed;
+            z-index: 200; /* Di atas segalanya */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8); /* Overlay gelap */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal.show { display: flex; } /* Tampilkan modal */
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px); /* Lebih blur untuk modal */
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px var(--shadow-color);
+            padding: 40px;
+            margin: 20px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            text-align: left;
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-close-button {
+            color: var(--text-color);
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .modal-close-button:hover,
+        .modal-close-button:focus {
+            color: var(--accent-color-1);
+            text-decoration: none;
+        }
+
+        /* Modal Portofolio Spesifik */
+        .modal-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain; /* Agar gambar tidak terdistorsi */
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .modal-title { font-size: 2.5em; color: #fff; margin-bottom: 15px; }
+        .modal-description { font-size: 1.1em; margin-bottom: 20px; }
+        .modal-tools { font-size: 0.95em; color: var(--accent-color-1); font-weight: 600; }
+
+        /* Modal Tentang Saya Spesifik */
+        #aboutModal .modal-content { text-align: center; max-width: 650px; }
+        #aboutModal h3 { font-size: 2em; margin-bottom: 20px; color: #fff; }
+        #aboutModal p { font-size: 1.1em; text-align: left; }
+        #aboutModal p:not(:last-child) { margin-bottom: 15px; }
+
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            header { padding: 15px; top: 10px; width: 95%; }
+            nav ul { display: none; } /* Navigasi disembunyikan di mobile, bisa diganti hamburger menu jika mau */
+            .hero-content h1 { font-size: 2.8em; }
+            .hero-content h2 { font-size: 1.8em; }
+            section h2 { font-size: 2.2em; }
+            .profile-pic { width: 180px; height: 180px; }
+            .glass-card { padding: 20px; }
+            .social-links { gap: 10px; }
+            .social-button { width: auto; padding: 10px 20px; } /* Disesuaikan agar muat */
+            .modal-content { padding: 25px; width: 95%; }
+            .modal-close-button { top: 15px; right: 20px; font-size: 30px; }
+            .modal-title { font-size: 1.8em; }
+        }
+        /* === END CSS === */
+    </style>
+</head>
+<body>
+
+    <div class="background-animation"></div>
+
+    <header class="glass-card">
+        <nav>
+            <a href="#home" class="logo">MRZ</a>
+            <ul>
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> Tentang</a></li>
+                <li><a href="#skills" class="nav-link"><i class="fas fa-code"></i> Keahlian</a></li>
+                <li><a href="#portfolio" class="nav-link"><i class="fas fa-folder-open"></i> Portofolio</a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Muhammad Rajib Zahir</h1>
+                <h2>Seorang <span id="dynamic-subtitle">Creative Designer</span></h2>
+                <p>Pelajar PPLG dengan hasrat untuk mengubah ide menjadi kenyataan visual dan digital.</p>
+                <a href="#portfolio" class="cta-button">Lihat Karya Saya</a>
+            </div>
+        </section>
+
+        <section id="about">
+             <div class="about-container">
+                <h2>Tentang Saya</h2>
+                <img src="https://i.ibb.co.com/vCNnjm6Q/Whats-App-Image-2025-08-29-at-10-01-32-41b9861f.jpg" alt="Foto Profil Muhammad Rajib Zahir" class="profile-pic">
+                <button id="about-modal-trigger" class="cta-button">Lihat Profil Lengkap</button>
+            </div>
+        </section>
+        
+        <section id="skills">
+            <h2>Keahlian Saya</h2>
+            <div class="skills-grid">
+                <div class="skill-card glass-card">
+                    <img src="https://img.icons8.com/fluency/96/000000/design.png" alt="Ikon Desain Grafis" class="skill-icon-img"/>
+                    <h3>Desain Grafis & GFX</h3>
+                    <p>Menciptakan desain visual yang menarik untuk media sosial, poster, dan elemen web menggunakan Canva. Fokus pada komposisi dan estetika modern.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <img src="https://img.icons8.com/fluency/96/000000/source-code.png" alt="Ikon Kode" class="skill-icon-img"/>
+                    <h3>Pengembangan Web</h3>
+                    <p>Membangun pondasi website yang fungsional ("web tipis-tipis"). Memiliki pemahaman dasar tentang HTML, CSS, dan prinsip desain antarmuka.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fas fa-gamepad skill-icon" style="color: #e94560;"></i>
+                    <h3>Hobi Gaming</h3>
+                    <p>Menganalisis elemen visual dan interaktivitas dalam game, menjadi inspirasi untuk desain dan pengembangan.</p>
+                </div>
+                <div class="skill-card glass-card">
+                    <i class="fas fa-video skill-icon" style="color: var(--accent-color-2);"></i>
+                    <h3>Video Editing</h3>
+                    <p>Mengedit video sederhana untuk konten media sosial menggunakan CapCut, dengan fokus pada transisi yang mulus dan penceritaan visual.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+             <h2>Portofolio Karya</h2>
+             <div class="portfolio-grid">
+                   <div class="portfolio-item glass-card"
+                       data-title="GFX Character Yae Miko"
+                       data-description="Yae Miko (Japanese: 八重神子 Yae Miko) adalah karakter Electro yang dapat dimainkan di Genshin Impact. Sebagai Guuji Agung dari Kuil Agung Narukami, dia adalah sosok yang cerdas dan licik, serta teman abadi dari Raiden Shogun."
+                       data-image="https://i.ibb.co.com/8DrBYftJ/YAE-MIKO.png"
+                       data-tools="Canva">
+                       <img src="https://i.ibb.co.com/8DrBYftJ/YAE-MIKO.png" alt="GFX Character Yae Miko">
+                       <h4>GFX Character Yae Miko</h4>
+                       <p>Desain grafis karakter game.</p>
+                   </div>
+                   <div class="portfolio-item glass-card"
+                       data-title="GFX Character Giyu Tomioka"
+                       data-description="Giyu Tomioka (冨岡 義勇) adalah karakter pendukung utama dari Demon Slayer: Kimetsu no Yaiba. Dia adalah Pembasmi Iblis dari Korps Pembasmi Iblis dan merupakan Hashira Air saat ini."
+                       data-image="https://i.ibb.co.com/2Y60hGS3/Copy-of-Copy-of-YAE-MIKO.png"
+                       data-tools="Canva">
+                       <img src="https://i.ibb.co.com/2Y60hGS3/Copy-of-Copy-of-YAE-MIKO.png" alt="GFX Character Giyu Tomioka">
+                       <h4>GFX Character Giyu Tomioka</h4>
+                       <p>Desain grafis karakter anime.</p>
+                   </div>
+                   <div class="portfolio-item glass-card"
+                       data-title="GFX Character Arlecchino"
+                       data-description="Arlecchino, juga dikenal dengan codename 'The Knave,' adalah karakter Pyro yang dapat dimainkan di Genshin Impact. Dia adalah Harbinger Fatui Keempat dan kepala dari House of the Hearth."
+                       data-image="https://i.ibb.co.com/Xkzss7BG/Copy-of-YAE-MIKO.png"
+                       data-tools="Canva">
+                       <img src="https://i.ibb.co.com/Xkzss7BG/Copy-of-YAE-MIKO.png" alt="GFX Character Arlecchino">
+                       <h4>GFX Character Arlecchino</h4>
+                       <p>Desain grafis karakter game.</p>
+                   </div>
+                   <div class="portfolio-item glass-card"
+                       data-title="Website Portofolio Pribadi"
+                       data-description="Proyek pengembangan web pertama saya: website ini sendiri! Dibuat dari nol menggunakan HTML dan CSS murni, dengan sedikit bumbu JavaScript untuk interaktivitas seperti subtitle dinamis dan pop-up modal. Fokus pada desain modern, responsif, dan efek glassmorphism."
+                       data-image="https://i.ibb.co.com/HLWynmtK/Screenshot-2025-09-05-165309.png"
+                       data-tools="HTML, CSS, JavaScript">
+                       <img src="https://i.ibb.co.com/HLWynmtK/Screenshot-2025-09-05-165309.png" alt="Proyek Website Portofolio">
+                       <h4>Website Portofolio</h4>
+                       <p>Pengembangan web front-end.</p>
+                   </div>
+                   <div class="portfolio-item glass-card"
+                       data-title="Konsep Game Sederhana"
+                       data-description="Sebuah konsep desain antarmuka (UI) untuk game platformer 2D sederhana. Desain ini mencakup layar utama, pemilihan karakter, dan HUD (Heads-Up Display) dalam game. Dibuat untuk melatih pemahaman tentang pengalaman pengguna (UX) dalam konteks gaming."
+                       data-image="https://i.ibb.co.com/5XB3vJ84/original-0cf52e79e43acaaae596eb2c7639e18c.webp"
+                       data-tools="Canva, Figma (Konsep)">
+                       <img src="https://i.ibb.co.com/5XB3vJ84/original-0cf52e79e43acaaae596eb2c7639e18c.webp" alt="Konsep Desain Game">
+                       <h4>Konsep UI Game</h4>
+                       <p>Desain antarmuka & pengalaman pengguna.</p>
+                   </div>
+                   <div class="portfolio-item glass-card"
+                       data-title="Video Cinematic Editing"
+                       data-description="Kompilasi klip pendek dari game favorit saya yang diedit menjadi sebuah video sinematik. Proyek ini fokus pada pemilihan musik yang tepat, sinkronisasi klip dengan beat musik, pewarnaan (color grading), dan penggunaan transisi yang halus untuk menciptakan suasana yang dramatis dan menarik."
+                       data-image="https://i.ibb.co.com/G3RmBvBt/Screenshot-2025-09-05-165844.png"
+                       data-tools="CapCut, InShot">
+                       <img src="https://i.ibb.co.com/G3RmBvBt/Screenshot-2025-09-05-165844.png" alt="Proyek Video Editing">
+                       <h4>Cinematic Video Edit</h4>
+                       <p>Editing video dan penceritaan visual.</p>
+                   </div>
+                </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-container glass-card">
+                <h2>Hubungi Saya</h2>
+                <p>Tertarik untuk berkolaborasi atau sekadar menyapa? Kirimkan pesan!</p>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/6281294862060" target="_blank" class="social-button whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://www.instagram.com/zhirr__suka_kamu/" target="_blank" class="social-button instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@aku__suka_kamu_" target="_blank" class="social-button tiktok">
+                        <i class="fab fa-tiktok"></i>
+                        <span>TikTok</span>
+                    </a>
+                     <a href="https://github.com/rajibjugi02-ctrl" target="_blank" class="social-button github">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+
+                <form action="#" method="POST">
+                    <input type="text" placeholder="Nama Anda" required>
+                    <input type="email" placeholder="Email Anda" required>
+                    <textarea placeholder="Pesan Anda" rows="5" required></textarea>
+                    <button type="submit" class="cta-button">Kirim Pesan</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Muhammad Rajib Zahir. Dibuat dengan semangat.</p>
+    </footer>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-button">&times;</span>
+            <h3>Perpaduan Antara Kode dan Kreativitas</h3>
+             <p>
+                Halo! Saya Rajib, seorang siswa berusia 15 tahun dari SMKN 1 Ciomas jurusan PPLG. Dunia teknologi, khususnya game, memicu rasa penasaran saya—tidak hanya sebagai pemain, tapi juga tentang bagaimana semua elemen visual (GFX) dan logika program di baliknya dibuat.
+            </p>
+            <p>
+                Saya memilih PPLG untuk menyelami lebih dalam lautan teknologi ini, dengan harapan bisa mengubah hobi dan rasa penasaran saya menjadi sebuah keahlian profesional sebagai Desainer Grafis atau Programmer di masa depan.
+            </p>
+        </div>
+    </div>
+
+
+    <div id="portfolioModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-button">&times;</span>
+            <img id="modalImage" src="" alt="Proyek Portofolio" class="modal-image">
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalDescription" class="modal-description"></p>
+            <p id="modalTools" class="modal-tools"></p>
+        </div>
+    </div>
+
+    <script>
+        // === START JAVASCRIPT ===
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Dynamic Subtitle di Halaman Beranda
+            const subtitles = ["Creative Designer", "Aspiring Developer", "Tech Enthusiast"];
+            let currentIndex = 0;
+            const subtitleElement = document.getElementById('dynamic-subtitle');
+            if (subtitleElement) {
+                setInterval(() => {
+                    currentIndex = (currentIndex + 1) % subtitles.length;
+                    subtitleElement.style.opacity = 0;
+                    setTimeout(() => {
+                        subtitleElement.textContent = subtitles[currentIndex];
+                        subtitleElement.style.opacity = 1;
+                    }, 500);
+                }, 3000);
+            }
+
+            // 2. Navigasi aktif dan Scroll Smooth
+            const navLinks = document.querySelectorAll('nav ul li a');
+            const sections = document.querySelectorAll('section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80, // Offset untuk fixed header
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Observer untuk highlight navigasi aktif dan animasi scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3 // Mengubah threshold
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const id = entry.target.id;
+                    const navLink = document.querySelector(`nav ul li a[href="#${id}"]`);
+                    
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        if (navLink) {
+                            navLink.classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Initialize active link on load
+            const firstSection = document.querySelector('section');
+            if (firstSection) {
+                document.querySelector(`nav ul li a[href="#${firstSection.id}"]`).classList.add('active');
+                firstSection.classList.add('show');
+            }
+
+            // --- FUNGSI MODAL ---
+            
+            // 3. Pop-up Modal Portofolio
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const pModal = document.getElementById('portfolioModal');
+            const pModalClose = pModal.querySelector('.modal-close-button');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalTools = document.getElementById('modalTools');
+
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    modalImage.src = this.dataset.image;
+                    modalTitle.textContent = this.dataset.title;
+                    modalDescription.textContent = this.dataset.description;
+                    modalTools.textContent = 'Tools: ' + this.dataset.tools;
+                    pModal.classList.add('show');
+                });
+            });
+
+            pModalClose.addEventListener('click', () => pModal.classList.remove('show'));
+
+            // 4. Pop-up Modal Tentang Saya
+            const aboutTrigger = document.getElementById('about-modal-trigger');
+            const aModal = document.getElementById('aboutModal');
+            const aModalClose = aModal.querySelector('.modal-close-button');
+
+            aboutTrigger.addEventListener('click', () => aModal.classList.add('show'));
+            aModalClose.addEventListener('click', () => aModal.classList.remove('show'));
+
+            // Menutup modal jika klik di luar konten
+            window.addEventListener('click', function(event) {
+                if (event.target == pModal) {
+                    pModal.classList.remove('show');
+                }
+                if (event.target == aModal) {
+                    aModal.classList.remove('show');
+                }
+            });
+        });
+        // === END JAVASCRIPT ===
+    </script>
+</body>
+</html>
